@@ -62,7 +62,10 @@ vorkompiliert unter `firmware/mega2560-firmware.hex`.
 - `MOTHERBOARD BOARD_RAMPS_14_EFB`
 - `ENDSTOPPULLUPS` (aktiv) + `*_ENDSTOP_HIT_STATE HIGH` – in Marlin 2.1.3 wurde
   das alte `*_ENDSTOP_INVERTING` durch `*_ENDSTOP_HIT_STATE` ersetzt. Für
-  NC-Schalter mit Pullup ist `HIGH` korrekt (unbetätigt = LOW, betätigt = HIGH).
+  NC-Schalter (C→GND, NC→S) mit Pullup ist `HIGH` korrekt (unbetätigt = LOW,
+  betätigt = HIGH). Zum Umschalten der Logik direkt im Endstop-Bereich der
+  Configuration.h `HIGH` ↔ `LOW` bei `X/Y/Z_MIN_ENDSTOP_HIT_STATE` ändern
+  (HIGH ≈ altes `true`, LOW ≈ altes `false`), danach mit `M119` prüfen.
 - `USE_*_PLUG` ist in 2.1.3 entfallen – Min-Endstops werden automatisch
   aktiviert, sobald `*_HOME_DIR -1` gesetzt ist und der Pin existiert.
 - `X_HOME_DIR -1`, `Y_HOME_DIR -1`, `Z_HOME_DIR -1`

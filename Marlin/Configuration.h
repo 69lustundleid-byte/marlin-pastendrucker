@@ -1328,12 +1328,22 @@
 /**
  * Endstop "Hit" State
  * Set to the state (HIGH or LOW) that applies to each endstop.
+ *
+ * Keramik-Pastendrucker – Logik der mechanischen RepRap-Endstops umschaltbar:
+ * (In Marlin 2.1.x ersetzt HIT_STATE das alte *_ENDSTOP_INVERTING true/false.
+ *  HIGH = "betätigt wenn Pin HIGH" ~ altes true, LOW ~ altes false.)
+ *
+ * Verdrahtung C -> GND, NC -> S (fail-safe, siehe HANDOVER.md):
+ *   unbetätigt = LOW (open), betätigt = HIGH (triggered) -> HIT_STATE HIGH
+ * Verdrahtung C -> GND, NO -> S:
+ *   unbetätigt = HIGH, betätigt = LOW -> HIT_STATE LOW
+ * Nach Änderung am besten per M119 prüfen (unbetätigt = open, betätigt = triggered).
  */
-#define X_MIN_ENDSTOP_HIT_STATE HIGH
+#define X_MIN_ENDSTOP_HIT_STATE HIGH   // Logik X-Min: HIGH oder LOW
 #define X_MAX_ENDSTOP_HIT_STATE HIGH
-#define Y_MIN_ENDSTOP_HIT_STATE HIGH
+#define Y_MIN_ENDSTOP_HIT_STATE HIGH   // Logik Y-Min: HIGH oder LOW
 #define Y_MAX_ENDSTOP_HIT_STATE HIGH
-#define Z_MIN_ENDSTOP_HIT_STATE HIGH
+#define Z_MIN_ENDSTOP_HIT_STATE HIGH   // Logik Z-Min: HIGH oder LOW
 #define Z_MAX_ENDSTOP_HIT_STATE HIGH
 #define I_MIN_ENDSTOP_HIT_STATE HIGH
 #define I_MAX_ENDSTOP_HIT_STATE HIGH
