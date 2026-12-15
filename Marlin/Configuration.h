@@ -961,16 +961,19 @@
  * cold extrusion prevention on and off.
  *
  * *** IT IS HIGHLY RECOMMENDED TO LEAVE THIS OPTION ENABLED! ***
+ *
+ * Keramik-Pastendrucker: kein Hotend, kein Sensor (TEMP_SENSOR_0 = 0).
+ * Ohne diese Ausnahme würde jede Extrusion blockiert (Lesung 0 °C < 170 °C).
  */
-#define PREVENT_COLD_EXTRUSION
-#define EXTRUDE_MINTEMP 170
+//#define PREVENT_COLD_EXTRUSION
+#define EXTRUDE_MINTEMP 0
 
 /**
  * Prevent a single extrusion longer than EXTRUDE_MAXLENGTH.
  * Note: For Bowden Extruders make this large enough to allow load/unload.
  */
 #define PREVENT_LENGTHY_EXTRUDE
-#define EXTRUDE_MAXLENGTH 200
+#define EXTRUDE_MAXLENGTH 1000   // Pastendrucker: lange Linien in einem Zug
 
 //===========================================================================
 //======================== Thermal Runaway Protection =======================
@@ -1325,12 +1328,22 @@
 /**
  * Endstop "Hit" State
  * Set to the state (HIGH or LOW) that applies to each endstop.
+ *
+ * Keramik-Pastendrucker – Logik der mechanischen RepRap-Endstops umschaltbar:
+ * (In Marlin 2.1.x ersetzt HIT_STATE das alte *_ENDSTOP_INVERTING true/false.
+ *  HIGH = "betätigt wenn Pin HIGH" ~ altes true, LOW ~ altes false.)
+ *
+ * Verdrahtung C -> GND, NC -> S (fail-safe, siehe HANDOVER.md):
+ *   unbetätigt = LOW (open), betätigt = HIGH (triggered) -> HIT_STATE HIGH
+ * Verdrahtung C -> GND, NO -> S:
+ *   unbetätigt = HIGH, betätigt = LOW -> HIT_STATE LOW
+ * Nach Änderung am besten per M119 prüfen (unbetätigt = open, betätigt = triggered).
  */
-#define X_MIN_ENDSTOP_HIT_STATE HIGH
+#define X_MIN_ENDSTOP_HIT_STATE HIGH   // Logik X-Min: HIGH oder LOW
 #define X_MAX_ENDSTOP_HIT_STATE HIGH
-#define Y_MIN_ENDSTOP_HIT_STATE HIGH
+#define Y_MIN_ENDSTOP_HIT_STATE HIGH   // Logik Y-Min: HIGH oder LOW
 #define Y_MAX_ENDSTOP_HIT_STATE HIGH
-#define Z_MIN_ENDSTOP_HIT_STATE HIGH
+#define Z_MIN_ENDSTOP_HIT_STATE HIGH   // Logik Z-Min: HIGH oder LOW
 #define Z_MAX_ENDSTOP_HIT_STATE HIGH
 #define I_MIN_ENDSTOP_HIT_STATE HIGH
 #define I_MAX_ENDSTOP_HIT_STATE HIGH
@@ -2574,12 +2587,12 @@
  *   M501 - Read settings from EEPROM. (i.e., Throw away unsaved changes)
  *   M502 - Revert settings to "factory" defaults. (Follow with M500 to init the EEPROM.)
  */
-//#define EEPROM_SETTINGS     // Persistent storage with M500 and M501
+#define EEPROM_SETTINGS     // Persistent storage with M500 and M501 (benötigt für M92-Kalibrierung)
 //#define DISABLE_M503        // Saves ~2700 bytes of flash. Disable for release!
 #define EEPROM_CHITCHAT       // Give feedback on EEPROM commands. Disable to save flash.
 #define EEPROM_BOOT_SILENT    // Keep M503 quiet and only give errors during first load
 #if ENABLED(EEPROM_SETTINGS)
-  //#define EEPROM_AUTO_INIT            // Init EEPROM automatically on any errors.
+  #define EEPROM_AUTO_INIT            // Init EEPROM automatically on any errors.
   //#define EEPROM_INIT_NOW             // Init EEPROM on first boot after a new build.
   //#define EEPROM_AUTOSAVE_AFTER 5000  // (ms) Save settings this long after they're edited on a supporting LCD, once not printing.
 #endif
